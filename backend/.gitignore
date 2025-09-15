@@ -1,0 +1,42 @@
+# Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.env
+.env*
+
+# Django migrations
+**/migrations/*
+!**/migrations/__init__.py
+
+# Pipenv
+Pipfile.lock
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test and coverage
+htmlcov/
+.coverage
+.tox/
+.pytest_cache/
+
+# Other
+*.swp
+*.bak
+*.tmp
+
+# Ignore media/uploads if present
+media/
+uploads/
