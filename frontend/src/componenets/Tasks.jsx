@@ -2,6 +2,7 @@ export default function Tasks(){
     
     const [tasks, setTasks] = useState([])
     
+    useEffect(() => {
     async function fetchTasks(){
         try{
             const response = await fetch('http://localhost:8000/tasks/',{
@@ -17,18 +18,18 @@ export default function Tasks(){
             console.error("Error:", error);
             alert(`Failed to fetch tasks. Please try again. Error: ${error.message}`);
         }
-        fetchTasks();
     }
+    fetchTasks();
+    },[])
 
     return(
         <>
             <h1>All Tasks</h1>
             <ul>
-                return(
                 {tasks.map((task)=>
-                    <li key={task.id}>{task.title}</li>
+                    <li key={task.id} onClick={handleClick}>{task.title}</li>
+
                 )}
-                );
             </ul>
         
         </>
