@@ -13,7 +13,7 @@ export default function Navbar(){
                                 <a className="nav-link active" aria-current="page" href="/">All Tasks</a>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/add">Add Task</a>
+                                <a className="nav-link" href="/add-task">Add Task</a>
                             </li>                            
                         </ul>
                     </div>

@@ -7,40 +7,16 @@ export default function AddTask(){
     const [description, setDescription] = useState("");
     const navigate = useNavigate();
 
-
-    useEffect(() => {
-    async function fetchTask(){
-        try{
-            const response = await fetch('http://localhost:8000/tasks/',{
-                method: 'GET',
-                headers:{
-                    'content-type' : 'application/json',
-                    'Authorization' : `bearer ${sessionStorage.getItem('access_token')}`
-                }
-
-            })
-            const data = await response.json();
-            setTitle(data.title);
-            setDescription(data.description);
-        }catch(error){
-            console.error("Error:", error);
-            alert(`Failed to fetch task details. Please try again. Error: ${error.message}`);
-        }
-        fetchTask();
-    }
-    }, [])
-
-
     const handleSubmit = (e) =>{
         e.preventDefault();
 
-        async function editTask(){
+        async function addTask(){
             try{
-            const response = await fetch('http://localhost:8000/tasks/',{
-                method: 'PATCH',
+            const response = await fetch('http://localhost:8000/api/tasks/',{
+                method: 'POST',
                 headers:{
                     'content-type': 'application/json',
-                    'Authorization' : `bearer ${sessionStorage.getItem('access_token')}`
+                    'Authorization' : `Bearer ${sessionStorage.getItem('access_token')}`
                 },
                 body: JSON.stringify({
                     title,

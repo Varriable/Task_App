@@ -12,7 +12,7 @@ export default function Login(){
 
         async function loginUser(){
             try{
-            const response = await fetch('http://localhost:8000/token',{
+            const response = await fetch('http://localhost:8000/token/',{
                 method: 'POST',
                 headers:{
                     'content-type': 'application/json'
